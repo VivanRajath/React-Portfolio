@@ -1,0 +1,256 @@
+.terminal {
+  display: flex;
+  flex-direction: column;
+  height: 33rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  overflow: hidden;
+}
+
+.terminal:focus-within {
+  border-color: var(--accent);
+}
+
+.terminal.maximized {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  height: auto;
+  border-radius: 0;
+  font-size: 1rem;
+}
+
+.term-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 1.1rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.term-bar button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 40px;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+.term-bar button:hover {
+  color: var(--accent);
+}
+
+.term-screen {
+  flex: 1;
+  min-height: 0;
+  padding: 1rem 1.1rem;
+  overflow-y: auto;
+  cursor: text;
+}
+
+.term-entry {
+  margin-bottom: 0.9rem;
+}
+
+.term-entry p {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.term-command {
+  font-weight: 700;
+}
+
+.term-command span,
+.term-ps1 {
+  color: var(--blue);
+}
+
+.term-row {
+  display: grid;
+  grid-template-columns: minmax(12ch, 20ch) minmax(0, 1fr);
+  gap: 0 1rem;
+  color: var(--muted);
+}
+
+.term-row button {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--blue);
+  text-align: left;
+}
+
+.term-row button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.term-label { color: var(--purple); }
+.term-error { color: var(--red); }
+.term-warn { color: var(--yellow); }
+.term-ok { color: var(--green); }
+
+.term-pre {
+  /* The web font has no block or box-drawing characters. */
+  font-family: Consolas, Menlo, 'DejaVu Sans Mono', monospace;
+  color: var(--accent);
+  line-height: 1.25;
+  overflow-x: auto;
+}
+
+.term-fetch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.75rem;
+  margin-top: 0.6rem;
+}
+
+.term-fetch > div {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+
+.term-fetch .term-row {
+  grid-template-columns: 10ch minmax(0, 1fr);
+  margin-bottom: 0;
+}
+
+.term-swatches {
+  display: flex;
+  margin-top: 0.75rem;
+}
+
+.term-swatches span {
+  width: 1.6rem;
+  height: 0.9rem;
+}
+
+.term-prompt {
+  display: flex;
+  gap: 1ch;
+}
+
+.term-ps1 {
+  flex: none;
+  font-weight: 700;
+}
+
+/* The real input sits on top with see-through text; .term-paint draws it. */
+.term-input {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.term-paint {
+  position: absolute;
+  inset: 0;
+  white-space: pre;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.term-ghost {
+  color: var(--muted);
+}
+
+.term-input input {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--accent);
+  caret-shape: block;
+  line-height: inherit;
+}
+
+.term-shortcuts {
+  display: flex;
+  border-top: 1px solid var(--line);
+  overflow-x: auto;
+}
+
+.term-shortcuts button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: none;
+  color: var(--muted);
+}
+
+.term-shortcuts button:hover {
+  background: var(--bg);
+  color: var(--accent);
+}
+
+.term-shortcuts button:focus-visible {
+  outline-offset: -3px;
+}
+
+.snake {
+  max-width: 26rem;
+}
+
+.snake-board {
+  display: grid;
+  margin-bottom: 0.6rem;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.snake-board span {
+  aspect-ratio: 1;
+}
+
+.snake-board .head { background: var(--accent); }
+.snake-board .body { background: var(--green); opacity: 0.7; }
+.snake-board .food { background: var(--red); border-radius: 50%; }
+
+.snake-pad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+
+.snake-pad button {
+  min-height: 40px;
+  padding: 0 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: none;
+}
+
+.snake-pad button:hover {
+  border-color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .terminal {
+    height: 30rem;
+  }
+
+  .term-row {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 0.35rem;
+  }
+
+  /* 16px stops iOS zooming in; the drawn text has to match it. */
+  .term-prompt {
+    font-size: 1rem;
+  }
+}

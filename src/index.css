@@ -1,13 +1,355 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* Editor themes, listed in themes.js. An unknown theme falls back to the first.
+   One typeface throughout: Recursive has sans and mono in the same font, set by
+   its MONO axis. */
+:root {
+  --bg: #0d1117;
+  --panel: #161b22;
+  --line: #30363d;
+  --text: #e6edf3;
+  --muted: #9198a1;
+  --accent: #3fb950;
+  --on-accent: #0d1117;
+  --yellow: #e3b341;
+  --orange: #ffa657;
+  --red: #ff7b72;
+  --green: #56d364;
+  --blue: #79c0ff;
+  --purple: #d2a8ff;
+  --cyan: #76e3ea;
+  color-scheme: dark;
+  --wrap: 1240px;
+  --gutter: clamp(1.1rem, 4vw, 3rem);
+  --section-gap: clamp(3.5rem, 8vw, 6rem);
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+[data-theme='tokyo-night'] {
+  --bg: #1a1b26;
+  --panel: #24283b;
+  --line: #3b4261;
+  --text: #c8d3f5;
+  --muted: #a0a8cd;
+  --accent: #7aa2f7;
+  --on-accent: #1a1b26;
+  --yellow: #e0af68;
+  --orange: #ff9e64;
+  --red: #f7768e;
+  --green: #9ece6a;
+  --blue: #7dcfff;
+  --purple: #bb9af7;
+  --cyan: #73daca;
+  color-scheme: dark;
+}
+
+[data-theme='gruvbox'] {
+  --bg: #282828;
+  --panel: #32302f;
+  --line: #504945;
+  --text: #ebdbb2;
+  --muted: #bdae93;
+  --accent: #fabd2f;
+  --on-accent: #282828;
+  --yellow: #fabd2f;
+  --orange: #fe8019;
+  --red: #ff7a68;
+  --green: #b8bb26;
+  --blue: #8fb5a8;
+  --purple: #e0a0b2;
+  --cyan: #8ec07c;
+  color-scheme: dark;
+}
+
+[data-theme='dracula'] {
+  --bg: #282a36;
+  --panel: #343746;
+  --line: #4d5066;
+  --text: #f8f8f2;
+  --muted: #b4b9d4;
+  --accent: #ff79c6;
+  --on-accent: #282a36;
+  --yellow: #f1fa8c;
+  --orange: #ffb86c;
+  --red: #ff8080;
+  --green: #50fa7b;
+  --blue: #9cc4ff;
+  --purple: #c9a5ff;
+  --cyan: #8be9fd;
+  color-scheme: dark;
+}
+
+[data-theme='github-light'] {
+  --bg: #ffffff;
+  --panel: #f6f8fa;
+  --line: #d1d9e0;
+  --text: #1f2328;
+  --muted: #59636e;
+  --accent: #1a7f37;
+  --on-accent: #ffffff;
+  --yellow: #7d4e00;
+  --orange: #a04100;
+  --red: #c21c2c;
+  --green: #1a7f37;
+  --blue: #0757ba;
+  --purple: #7a3fd1;
+  --cyan: #0b6e75;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Recursive', ui-monospace, Consolas, monospace;
+  font-variation-settings: 'MONO' 1, 'CASL' 0;
+  font-size: 1rem;
+  /* Room for the fixed status bar. */
+  padding-bottom: 2rem;
+  line-height: 1.6;
+}
+
+button,
+input {
+  font: inherit;
+  font-variation-settings: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+code,
+pre,
+kbd {
+  font-family: inherit;
+}
+
+/* Longer prose switches to the sans end of the same font. */
+.prose {
+  font-variation-settings: 'MONO' 0, 'CASL' 0;
+  font-size: 1.06rem;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+pre {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 30;
+  padding: 0.5rem 1rem;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.section {
+  max-width: calc(var(--wrap) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: var(--section-gap) var(--gutter) 0;
+  /* Lands the heading just under the sticky header. */
+  scroll-margin-top: calc(5.25rem - var(--section-gap));
+}
+
+.section > h2 {
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* A Markdown heading mark, hidden from screen readers. */
+.section > h2::before {
+  content: '## ';
+  content: '## ' / '';
+  color: var(--accent);
+}
+
+.section-intro {
+  max-width: 66ch;
+  margin-bottom: 2rem;
+  color: var(--muted);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.button-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.button-primary:hover {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+}
+
+.icon-button:hover {
+  color: var(--accent);
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  text-decoration: underline 2px var(--accent);
+  text-underline-offset: 0.22em;
+}
+
+.link-button:hover {
+  color: var(--accent);
+}
+
+.copy-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0 0.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.copy-button:hover {
+  color: var(--accent);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  font-size: 0.92rem;
+  text-align: left;
+}
+
+button.tag:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tag-static {
+  border-color: transparent;
+  color: var(--muted);
+}
+
+.tag-count {
+  margin-left: 0.2rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.cat-ai-agents { --cat: var(--green); }
+.cat-rag-llm { --cat: var(--purple); }
+.cat-ml-cv { --cat: var(--blue); }
+.cat-sar-research { --cat: var(--cyan); }
+.cat-dev-tools { --cat: var(--orange); }
+.cat-embedded { --cat: var(--yellow); }
+.cat-all { --cat: var(--text); }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

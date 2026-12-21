@@ -1,41 +1,56 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
+import { Menu, MessageSquare, Search, X } from 'lucide-react';
+import { profile, sections } from './data';
 import './Navbar.css';
 
-function Navbar() {
-  const [isHidden, setIsHidden] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false); // state for mobile menu toggle
+const isMac = /Mac|iPhone|iPad/.test(navigator.platform || '');
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
-
-  useEffect(() => {
-    let lastScrollY = window.scrollY;
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      setIsHidden(currentScrollY > lastScrollY && currentScrollY > 80);
-      lastScrollY = currentScrollY;
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+function Navbar({ active, openPalette, openChat }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const MenuIcon = menuOpen ? X : Menu;
 
   return (
-    <nav className={`navbar ${isHidden ? 'hidden' : ''}`}>
-      <div className="logo">Vivan's Portfolio</div>
-      <div className="menu-icon" onClick={toggleMenu}>
-        <div className={`bar ${isMenuOpen ? 'open' : ''}`} />
-        <div className={`bar ${isMenuOpen ? 'open' : ''}`} />
-        <div className={`bar ${isMenuOpen ? 'open' : ''}`} />
+    <header className="navbar">
+      <div className="navbar-inner">
+        <a href="#home" className="navbar-name">{profile.name}</a>
+
+        <nav id="site-nav" className={`navbar-links ${menuOpen ? 'open' : ''}`} aria-label="Sections">
+          {sections.map((s) => (
+            <a
+              key={s.id}
+              href={`#${s.id}`}
+              aria-label={s.label}
+              aria-current={active === s.id ? 'true' : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
+              {s.file}
+            </a>
+          ))}
+        </nav>
+
+        <div className="navbar-tools">
+          <button type="button" className="navbar-search" onClick={openPalette} aria-label="Search and commands">
+            <Search size={16} aria-hidden="true" />
+            <span className="navbar-search-text">Search</span>
+            <kbd>{isMac ? '⌘ K' : 'Ctrl K'}</kbd>
+          </button>
+          <button type="button" className="navbar-assistant" onClick={openChat} aria-label="Ask the assistant">
+            <MessageSquare size={16} aria-hidden="true" />
+            <span className="navbar-search-text">Assistant</span>
+          </button>
+          <button
+            type="button"
+            className="icon-button navbar-menu"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-expanded={menuOpen}
+            aria-controls="site-nav"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          >
+            <MenuIcon size={20} aria-hidden="true" />
+          </button>
+        </div>
       </div>
-      <ul className={`nav-links ${isMenuOpen ? 'active' : ''}`}>
-        <li><a href="#home" onClick={() => setIsMenuOpen(false)}>Home</a></li>
-        <li><a href="#about" onClick={() => setIsMenuOpen(false)}>About</a></li>
-        <li><a href="#publications" onClick={() => setIsMenuOpen(false)}>Publications</a></li>
-        <li><a href="#projects" onClick={() => setIsMenuOpen(false)}>Work</a></li>
-        <li><a href="#contact" onClick={() => setIsMenuOpen(false)}>Contact</a></li>
-      </ul>
-    </nav>
+    </header>
   );
 }
 

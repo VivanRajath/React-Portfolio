@@ -1,0 +1,77 @@
+.timeline > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 0.25rem 3rem;
+  padding-bottom: 2.25rem;
+}
+
+/* Commit-graph rail between the date and the entry. */
+.timeline > li::before {
+  content: '';
+  position: absolute;
+  top: 0.55rem;
+  bottom: -0.55rem;
+  left: 14.4rem;
+  width: 2px;
+  background: var(--line);
+}
+
+.timeline > li:last-child::before {
+  display: none;
+}
+
+.timeline > li::after {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  left: calc(14.4rem - 5px);
+  width: 12px;
+  height: 12px;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.timeline-date,
+.timeline-place {
+  color: var(--muted);
+}
+
+.timeline h4 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.timeline ul {
+  max-width: 68ch;
+  margin-top: 0.6rem;
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+.timeline ul li + li {
+  margin-top: 0.35rem;
+}
+
+.timeline-heading {
+  margin: 1rem 0 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .timeline > li {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 1.75rem;
+  }
+
+  .timeline > li::before {
+    left: 5px;
+  }
+
+  .timeline > li::after {
+    left: 0;
+  }
+}
