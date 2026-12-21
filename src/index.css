@@ -1,7 +1,29 @@
-/* Editor themes, listed in themes.js. An unknown theme falls back to the first.
+/* Themes, listed in themes.js. An unknown theme falls back to the first.
    One typeface throughout: Recursive has sans and mono in the same font, set by
-   its MONO axis. */
+   its MONO axis. Mono is kept for things a machine reads or writes. */
 :root {
+  --bg: #1b1d23;
+  --panel: #24272f;
+  --line: #3d424f;
+  --text: #eef0f4;
+  --muted: #a9b0bf;
+  --accent: #ffb547;
+  --on-accent: #1b1d23;
+  --yellow: #ffd866;
+  --orange: #ff9a62;
+  --red: #ff7a85;
+  --green: #7fd88f;
+  --blue: #7fb8ff;
+  --purple: #c4a7ff;
+  --cyan: #6fdcd6;
+  color-scheme: dark;
+  --mono: 'MONO' 1, 'CASL' 0;
+  --wrap: 1240px;
+  --gutter: clamp(1.6rem, 4vw, 3rem);
+  --section-gap: clamp(3.5rem, 8vw, 6rem);
+}
+
+[data-theme='github-dark'] {
   --bg: #0d1117;
   --panel: #161b22;
   --line: #30363d;
@@ -17,9 +39,6 @@
   --purple: #d2a8ff;
   --cyan: #76e3ea;
   color-scheme: dark;
-  --wrap: 1240px;
-  --gutter: clamp(1.1rem, 4vw, 3rem);
-  --section-gap: clamp(3.5rem, 8vw, 6rem);
 }
 
 [data-theme='tokyo-night'] {
@@ -109,7 +128,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: 'Recursive', ui-monospace, Consolas, monospace;
-  font-variation-settings: 'MONO' 1, 'CASL' 0;
+  font-variation-settings: 'MONO' 0, 'CASL' 0;
   font-size: 1rem;
   /* Room for the fixed status bar. */
   padding-bottom: 2rem;
@@ -131,11 +150,11 @@ code,
 pre,
 kbd {
   font-family: inherit;
+  font-variation-settings: var(--mono);
 }
 
-/* Longer prose switches to the sans end of the same font. */
+/* Longer reading text. */
 .prose {
-  font-variation-settings: 'MONO' 0, 'CASL' 0;
   font-size: 1.06rem;
 }
 
@@ -195,6 +214,7 @@ a:hover {
 
 .section {
   max-width: calc(var(--wrap) + 2 * var(--gutter));
+  position: relative;
   margin: 0 auto;
   padding: var(--section-gap) var(--gutter) 0;
   /* Lands the heading just under the sticky header. */
@@ -202,18 +222,55 @@ a:hover {
 }
 
 .section > h2 {
-  margin-bottom: 1.25rem;
-  font-size: clamp(1.7rem, 4vw, 2.3rem);
-  font-weight: 700;
+  position: relative;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-weight: 800;
+  font-variation-settings: 'MONO' 0, 'CASL' 0.2;
   line-height: 1.15;
   letter-spacing: -0.02em;
 }
 
-/* A Markdown heading mark, hidden from screen readers. */
+/* The wire that joins the agents down the page, with a node at each heading. */
+.section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--gutter) / 2 - 1px);
+  width: 2px;
+  background: var(--line);
+}
+
+.section-active::before {
+  background: var(--agent);
+}
+
 .section > h2::before {
-  content: '## ';
-  content: '## ' / '';
-  color: var(--accent);
+  content: '';
+  position: absolute;
+  top: 0.32em;
+  left: calc(var(--gutter) / -2 - 8px);
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--agent);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.section-active > h2::before {
+  background: var(--agent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--agent) 28%, transparent);
+}
+
+.section-agent {
+  max-width: 66ch;
+  margin: 0.4rem 0 1.75rem;
+  color: var(--muted);
+}
+
+.section-agent strong {
+  color: var(--agent);
+  font-weight: 650;
 }
 
 .section-intro {
@@ -235,7 +292,7 @@ a:hover {
   min-height: 44px;
   padding: 0.5rem 1.1rem;
   border: 1px solid var(--muted);
-  border-radius: 4px;
+  border-radius: 8px;
   background: transparent;
   color: var(--text);
   font-weight: 600;
@@ -270,7 +327,7 @@ a:hover {
   width: 44px;
   height: 44px;
   border: 0;
-  border-radius: 4px;
+  border-radius: 8px;
   background: transparent;
 }
 
@@ -318,7 +375,7 @@ a:hover {
   display: inline-block;
   padding: 0.25rem 0.65rem;
   border: 1px solid var(--line);
-  border-radius: 4px;
+  border-radius: 8px;
   background: transparent;
   font-size: 0.92rem;
   text-align: left;

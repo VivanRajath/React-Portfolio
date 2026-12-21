@@ -3,8 +3,9 @@
   flex-direction: column;
   height: 33rem;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: 12px;
   background: var(--panel);
+  font-variation-settings: var(--mono);
   font-size: 0.9rem;
   line-height: 1.6;
   overflow: hidden;

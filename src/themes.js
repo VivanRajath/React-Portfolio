@@ -1,5 +1,6 @@
 // Colours for each theme are in index.css, keyed by data-theme.
 export const themes = [
+  { id: 'agent-studio', name: 'Agent Studio' },
   { id: 'github-dark', name: 'GitHub Dark' },
   { id: 'tokyo-night', name: 'Tokyo Night' },
   { id: 'gruvbox', name: 'Gruvbox' },
@@ -7,7 +8,7 @@ export const themes = [
   { id: 'github-light', name: 'GitHub Light' },
 ];
 
-const KEY = 'editor-theme';
+const KEY = 'agent-theme';
 
 export const currentTheme = () => {
   const id = document.documentElement.dataset.theme;

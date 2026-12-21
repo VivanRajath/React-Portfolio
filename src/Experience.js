@@ -1,5 +1,6 @@
 import React from 'react';
 import { education, experience } from './data';
+import AgentSection from './AgentSection';
 import './Experience.css';
 
 function Timeline({ items }) {
@@ -7,7 +8,10 @@ function Timeline({ items }) {
     <ol className="timeline">
       {items.map((item) => (
         <li key={item.title}>
-          <p className="timeline-date">{item.date}</p>
+          <p className="timeline-date">
+            {item.date}
+            {item.date.endsWith('Present') && <span className="timeline-running">Running</span>}
+          </p>
           <div>
             <h4>{item.title}</h4>
             <p className="timeline-place">{item.place}</p>
@@ -23,14 +27,21 @@ function Timeline({ items }) {
   );
 }
 
-function Experience() {
+export function History() {
   return (
-    <section id="experience" className="section">
-      <h2>Experience</h2>
+    <>
       <Timeline items={experience} />
       <h3 className="timeline-heading">Education</h3>
       <Timeline items={education} />
-    </section>
+    </>
+  );
+}
+
+function Experience() {
+  return (
+    <AgentSection id="experience" agent="career" title="Experience">
+      <History />
+    </AgentSection>
   );
 }
 

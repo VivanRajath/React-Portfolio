@@ -6,7 +6,7 @@ import { isCommand, runCommand, suggest } from './shell';
 import './Terminal.css';
 
 const FIRST_COMMAND = 'neofetch';
-const STARTERS = ['help', 'guard', 'ask', 'neofetch', 'cat monarch', 'theme', 'snake'];
+const STARTERS = ['help', 'agents', 'playground', 'guard', 'ask', 'neofetch', 'cat monarch', 'theme', 'snake'];
 const SWATCHES = ['red', 'orange', 'yellow', 'green', 'cyan', 'blue', 'purple', 'text'];
 const MODE_STARTERS = {
   guard: ['git push --force', 'sudo rm -rf /', 'cat .env', 'npm install left-pad', 'npm test', 'exit'],
@@ -72,7 +72,7 @@ function Highlight({ input, mode, ghost }) {
   );
 }
 
-function Terminal({ actions, theme }) {
+function Terminal({ actions, theme, ready = true }) {
   const [entries, setEntries] = useState([]);
   const [input, setInput] = useState('');
   const [cwd, setCwd] = useState('~');
@@ -151,14 +151,15 @@ function Terminal({ actions, theme }) {
     runRef.current = run;
   });
 
-  // Type the first command on load, unless the visitor gets there first.
+  // Type the first command once the terminal can be seen, unless the visitor gets there first.
   useEffect(() => {
+    if (!ready || touched.current) return undefined;
     if (prefersReducedMotion()) {
       if (!touched.current) runRef.current(FIRST_COMMAND);
       return undefined;
     }
     let typed = 0;
-    const timer = setInterval(() => {
+    const type = () => {
       if (touched.current) {
         clearInterval(timer);
       } else if (typed < FIRST_COMMAND.length) {
@@ -168,9 +169,10 @@ function Terminal({ actions, theme }) {
         clearInterval(timer);
         runRef.current(FIRST_COMMAND);
       }
-    }, 70);
+    };
+    const timer = setInterval(type, 70);
     return () => clearInterval(timer);
-  }, []);
+  }, [ready]);
 
   const focusPrompt = useCallback(() => inputRef.current?.focus({ preventScroll: true }), []);
 

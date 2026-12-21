@@ -1,11 +1,11 @@
 import React from 'react';
 import { openSource, publications } from './data';
+import AgentSection from './AgentSection';
 import './Publication.css';
 
-function Publication() {
+export function Findings() {
   return (
-    <section id="publications" className="section">
-      <h2>Publications</h2>
+    <>
       <ul className="publications">
         {publications.map((pub) => (
           <li key={pub.id}>
@@ -28,7 +28,15 @@ function Publication() {
           </li>
         ))}
       </ul>
-    </section>
+    </>
+  );
+}
+
+function Publication() {
+  return (
+    <AgentSection id="publications" agent="research" title="Publications">
+      <Findings />
+    </AgentSection>
   );
 }
 

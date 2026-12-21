@@ -33,7 +33,7 @@ const linkLabel = (url) => LINK_LABELS.find(([host]) => url.includes(host))?.[1]
 
 // Bold, italics and links become React elements. Replies are never put in the
 // page as raw HTML, so nothing in a reply can run as markup.
-function formatReply(text) {
+export function formatReply(text) {
   return text.split(/(https?:\/\/[^\s)\]>*]+|\*\*.+?\*\*|\*[^*\n]+\*)/g).map((part, i) => {
     if (/^https?:\/\//.test(part)) {
       const url = part.replace(/[.,;:!?]+$/, '');

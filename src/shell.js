@@ -14,6 +14,7 @@ import {
 } from './data';
 import { checkCommand } from './guard';
 import { themes } from './themes';
+import { agents, commandFor, findAgent, route } from './agents';
 
 // A small shell over the portfolio. run() returns:
 //   out    lines to print (see below)
@@ -112,6 +113,9 @@ const HELP = [
   ['ls, cd, cat, tree, pwd', 'look around the files'],
   ['open <name>', 'show a project, section or the resume'],
   ['grep <word>', 'search projects; also works after a pipe'],
+  ['agents', 'meet the team that runs this page'],
+  ['playground', 'open the full-screen agent playground'],
+  ['run <task>', 'give the team a task, such as "run which projects use Go?"'],
   ['ask', "chat with Vivan's AI assistant"],
   ['guard', 'try to get a command past the jr-arch guardrails'],
   ['theme <name>', themes.map((t) => t.id).join(', ')],
@@ -203,6 +207,25 @@ const commands = {
         : [`No projects mention "${arg}".`],
     };
   },
+  agents: () => ({
+    out: agents.map((a) => row(a.name, a.role, a.section ? `open ${a.section}` : a.id === 'assistant' ? 'ask' : undefined)),
+  }),
+  playground: (arg, ctx) => {
+    ctx.openPlayground();
+    return { out: [] };
+  },
+  run: (arg) => {
+    if (!arg) return { out: [{ error: 'Add a task, for example "run who is Vivan?".' }] };
+    const { steps, blocked, answer, action } = route(arg);
+    const command = commandFor(action);
+    return {
+      out: [
+        ...steps.map((s) => (s.blocked ? { error: `${findAgent(s.agent).name}: ${s.text}` } : row(findAgent(s.agent).name, s.text))),
+        blocked ? { warn: answer } : { ok: answer },
+        row(command, action.label, command),
+      ],
+    };
+  },
   ask: async (arg, ctx) => {
     if (arg) return { out: await askLines(arg, ctx) };
     return { mode: 'ask', out: ['Ask anything about Vivan. Follow-up questions work. Type exit to leave.'] };
@@ -246,6 +269,7 @@ const commands = {
           row('Location', profile.location),
           row('Now', `${experience[0].title}, ${experience[0].place}`),
           row('Projects', String(projects.length), 'ls ~/projects'),
+          row('Agents', `${agents.length} running this page`, 'agents'),
           row('Languages', skillGroups.find((g) => g.label === 'Languages').items.join(', ')),
           row('Theme', ctx.theme, 'theme'),
         ],

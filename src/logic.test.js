@@ -1,4 +1,5 @@
 import { findProject, matchesQuery, projects } from './data';
+import { flows, route } from './agents';
 import { checkCommand } from './guard';
 import { hasArt } from './ProjectArt';
 import { runCommand, suggest } from './shell';
@@ -83,4 +84,47 @@ test('every project has an image, and ids are unique', () => {
   expect(projects.filter((p) => !p.imageUrl && !hasArt(p.id)).map((p) => p.id)).toEqual([]);
   expect(new Set(projects.map((p) => p.id)).size).toBe(projects.length);
   expect(findProject('Jr-Architect').id).toBe('monarch');
+});
+
+test.each([
+  ['What agents has Vivan built?', 'work', 'AI Agents'],
+  ['Which projects use Docker?', 'work', 'tech:Docker'],
+  ['which projects use go?', 'work', 'tech:Go'],
+  ['go to contact', 'contact', 'contact'],
+  ['Tell me about jr-architect', 'work', 'monarch'],
+  ['Where does he work now?', 'career', 'experience'],
+  ['Any published papers?', 'research', 'publications'],
+  ['Does he know PostgreSQL?', 'profile', 'skills'],
+  ['Who is Vivan?', 'profile', 'about'],
+  ['show me his projects', 'work', 'projects'],
+  ['Show me the AI agents he has built', 'work', 'AI Agents'],
+  ['Walk me through his experience', 'career', 'experience'],
+  ['Tell me about his skills', 'profile', 'skills'],
+  ['Find his papers and open source work', 'research', 'publications'],
+  ['Put me in contact with him', 'contact', 'contact'],
+  ['Find projects that use Go', 'work', 'tech:Go'],
+  ['radar', 'work', 'radar'],
+  ['favourite pizza topping?', 'assistant', 'favourite pizza topping?'],
+  ['git push --force', 'guardrails', 'jr-arch'],
+  ['run cat .env', 'guardrails', 'jr-arch'],
+])('task "%s" goes to %s', (task, agent, value) => {
+  const plan = route(task);
+  expect([plan.agent, plan.action.value]).toEqual([agent, value]);
+  expect(Boolean(plan.blocked)).toBe(agent === 'guardrails');
+});
+
+test('run prints the same route in the terminal', () => {
+  const { out } = runCommand('run which projects use Go?', ctx());
+  expect(out[out.length - 1].run).toBe('grep tech:Go');
+  expect(runCommand('run git push --force', ctx()).out[1].error).toMatch(/no-force-push/);
+});
+
+test('every flow belongs to a project', () => {
+  expect(Object.keys(flows).filter((id) => !findProject(id))).toEqual([]);
+});
+
+test('buttons inside the playground reach the right project and technology', () => {
+  expect(projects.filter((p) => route(`Open ${p.title}`).action.value !== p.id).map((p) => p.id)).toEqual([]);
+  const techs = [...new Set(projects.flatMap((p) => p.technologies))];
+  expect(techs.filter((t) => route(`Projects using ${t}`).action.value !== `tech:${t}`)).toEqual([]);
 });

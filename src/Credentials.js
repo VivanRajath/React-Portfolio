@@ -1,11 +1,11 @@
 import React from 'react';
 import { awards } from './data';
+import AgentSection from './AgentSection';
 import './Credentials.css';
 
 function Credentials() {
   return (
-    <section id="credentials" className="section">
-      <h2>Awards</h2>
+    <AgentSection id="credentials" agent="research" title="Awards">
       <ul className="credentials">
         {awards.map((item) => (
           <li key={item.title}>
@@ -14,7 +14,7 @@ function Credentials() {
           </li>
         ))}
       </ul>
-    </section>
+    </AgentSection>
   );
 }
 

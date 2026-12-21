@@ -1,6 +1,7 @@
 import React from 'react';
 import profileImage from './images/passport-vivan.jpg';
 import { matchesQuery, profile, projects, skillGroups } from './data';
+import AgentSection from './AgentSection';
 import './About.css';
 
 const projectCount = (skill) => projects.filter((p) => matchesQuery(p, `tech:${skill}`)).length;
@@ -20,10 +21,28 @@ function Skill({ name, showTech }) {
   );
 }
 
+export function Skills({ showTech }) {
+  return (
+    <dl className="skills">
+      {skillGroups.map((group) => (
+        <div key={group.label}>
+          <dt>{group.label}</dt>
+          <dd>
+            <ul className="tag-list">
+              {group.items.map((skill) => (
+                <li key={skill}><Skill name={skill} showTech={showTech} /></li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 function About({ showTech }) {
   return (
-    <section id="about" className="section">
-      <h2>About</h2>
+    <AgentSection id="about" agent="profile" title="About">
       <div className="about">
         <img src={profileImage} alt={profile.fullName} className="about-photo" loading="lazy" />
         <div className="about-text prose">
@@ -44,25 +63,12 @@ function About({ showTech }) {
         </div>
       </div>
 
-      <h3 className="about-skills-title">Skills</h3>
+      <h3 id="skills" className="about-skills-title">Skills and tools</h3>
       <p className="about-skills-intro">
         A number shows how many projects here use it. Select one to see them.
       </p>
-      <dl className="skills">
-        {skillGroups.map((group) => (
-          <div key={group.label}>
-            <dt>{group.label}</dt>
-            <dd>
-              <ul className="tag-list">
-                {group.items.map((skill) => (
-                  <li key={skill}><Skill name={skill} showTech={showTech} /></li>
-                ))}
-              </ul>
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </section>
+      <Skills showTech={showTech} />
+    </AgentSection>
   );
 }
 

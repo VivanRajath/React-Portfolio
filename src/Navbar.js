@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { Menu, MessageSquare, Search, X } from 'lucide-react';
+import { Menu, MessageSquare, Search, Workflow, X } from 'lucide-react';
+import { agentForSection } from './agents';
 import { profile, sections } from './data';
 import './Navbar.css';
 
 const isMac = /Mac|iPhone|iPad/.test(navigator.platform || '');
 
-function Navbar({ active, openPalette, openChat }) {
+function Navbar({ active, openPalette, openChat, openPlayground }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const MenuIcon = menuOpen ? X : Menu;
 
@@ -19,11 +20,11 @@ function Navbar({ active, openPalette, openChat }) {
             <a
               key={s.id}
               href={`#${s.id}`}
-              aria-label={s.label}
+              style={{ '--agent': `var(--${agentForSection(s.id).color})` }}
               aria-current={active === s.id ? 'true' : undefined}
               onClick={() => setMenuOpen(false)}
             >
-              {s.file}
+              {s.label}
             </a>
           ))}
         </nav>
@@ -33,6 +34,10 @@ function Navbar({ active, openPalette, openChat }) {
             <Search size={16} aria-hidden="true" />
             <span className="navbar-search-text">Search</span>
             <kbd>{isMac ? '⌘ K' : 'Ctrl K'}</kbd>
+          </button>
+          <button type="button" className="navbar-assistant" onClick={openPlayground} aria-label="Agent Playground">
+            <Workflow size={16} aria-hidden="true" />
+            <span className="navbar-search-text">Playground</span>
           </button>
           <button type="button" className="navbar-assistant" onClick={openChat} aria-label="Ask the assistant">
             <MessageSquare size={16} aria-hidden="true" />

@@ -2,21 +2,21 @@ import React, { useEffect, useState } from 'react';
 import { ExternalLink, X } from 'lucide-react';
 import CopyButton from './CopyButton';
 import { categories, matchesQuery, projects, realLinks, slug } from './data';
+import useMedia from './useMedia';
+import { flows } from './agents';
 import ProjectArt from './ProjectArt';
+import AgentSection from './AgentSection';
 import './Project.css';
 
 const WIDE = '(min-width: 900px)';
 
-function useIsWide() {
-  const [wide, setWide] = useState(() => !window.matchMedia || window.matchMedia(WIDE).matches);
-  useEffect(() => {
-    if (!window.matchMedia) return undefined;
-    const media = window.matchMedia(WIDE);
-    const update = () => setWide(media.matches);
-    media.addEventListener('change', update);
-    return () => media.removeEventListener('change', update);
-  }, []);
-  return wide;
+// The path work takes through the system, lit up in order when it opens.
+function Flow({ steps }) {
+  return (
+    <ol className="flow" aria-label="How work moves through it">
+      {steps.map((step, i) => <li key={step} style={{ '--i': i }}>{step}</li>)}
+    </ol>
+  );
 }
 
 function commandFor(project) {
@@ -25,7 +25,7 @@ function commandFor(project) {
   return repo ? `git clone ${repo.url}.git` : null;
 }
 
-function ProjectDetail({ project, showTech }) {
+export function ProjectDetail({ project, showTech }) {
   const links = realLinks(project.links);
   const command = commandFor(project);
   return (
@@ -39,6 +39,7 @@ function ProjectDetail({ project, showTech }) {
         <h3>{project.title}</h3>
         {project.tagline && <p className="project-tagline">{project.tagline}</p>}
         <p className="project-description prose">{project.description}</p>
+        {flows[project.id] && <Flow steps={flows[project.id]} />}
         {project.points && (
           <ul className="project-points prose">
             {project.points.map((point) => <li key={point}>{point}</li>)}
@@ -78,7 +79,7 @@ function ProjectDetail({ project, showTech }) {
 }
 
 function Projects({ selectedId, selectProject, jump, category, setCategory, query, setQuery, showTech }) {
-  const wide = useIsWide();
+  const wide = useMedia(WIDE);
   // On small screens the detail opens under its row, so it can also be closed.
   const [collapsed, setCollapsed] = useState(false);
   useEffect(() => setCollapsed(false), [selectedId, jump]);
@@ -102,13 +103,7 @@ function Projects({ selectedId, selectProject, jump, category, setCategory, quer
   };
 
   return (
-    <section id="projects" className="section">
-      <h2>Work</h2>
-      <p className="section-intro prose">
-        Coding agents, developer tools, RAG applications and ML research. Select a
-        technology to see everything built with it.
-      </p>
-
+    <AgentSection id="projects" agent="work" title="Work">
       <div className="project-controls">
         <div className="project-search">
           <input
@@ -175,7 +170,7 @@ function Projects({ selectedId, selectProject, jump, category, setCategory, quer
           <button type="button" className="button" onClick={clear}>Show all projects</button>
         </div>
       )}
-    </section>
+    </AgentSection>
   );
 }
 

@@ -70,8 +70,12 @@
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   border: 1px solid var(--line);
+  border-radius: 12px;
   background: var(--panel);
+  /* Rounds the corners without breaking the sticky detail. */
+  overflow: clip;
 }
+
 
 .project-list {
   border-right: 1px solid var(--line);
@@ -159,6 +163,52 @@
   letter-spacing: -0.015em;
 }
 
+.project-art {
+  font-variation-settings: var(--mono);
+}
+
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.6rem;
+  /* Hides the connector of a step that starts a new line. */
+  overflow: clip;
+  margin: 0 0 1.5rem;
+}
+
+.flow li {
+  position: relative;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 0.88rem;
+  animation: flow-on 0.35s ease-out calc(var(--i) * 0.16s) backwards;
+}
+
+.flow li + li::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 1px);
+  width: 1.6rem;
+  height: 2px;
+  background: var(--accent);
+}
+
+@keyframes flow-on {
+  from {
+    border-color: var(--line);
+    color: var(--muted);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow li {
+    animation: none;
+  }
+}
+
 .project-tagline {
   font-size: 1.1rem;
   color: var(--muted);
@@ -215,7 +265,7 @@
     border-right: 0;
   }
 
-  .project-list li + li {
+  .project-list > li + li {
     border-top: 1px solid var(--line);
   }
 

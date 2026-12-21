@@ -12,6 +12,8 @@ import Footer from './Footer';
 import Chatbot from './Chatbot';
 import CommandPalette from './CommandPalette';
 import StatusBar from './StatusBar';
+import Playground from './Playground';
+import { ActiveSection } from './AgentSection';
 import { findProject, projects, sections } from './data';
 import { applyTheme, currentTheme } from './themes';
 
@@ -31,6 +33,8 @@ function App() {
   const [query, setQuery] = useState('');
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
+  // The site opens on the playground, unless a link points somewhere else.
+  const [playing, setPlaying] = useState(() => ['', '#playground'].includes(window.location.hash));
   // Goes up each time the page should scroll to the selected project.
   const [jump, setJump] = useState(0);
 
@@ -77,6 +81,7 @@ function App() {
     const onKeyDown = (e) => {
       if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k') {
         e.preventDefault();
+        setPlaying(false);
         setPaletteOpen((open) => !open);
       }
     };
@@ -102,21 +107,24 @@ function App() {
   }, []);
 
   const openChat = useCallback(() => setChatOpen(true), []);
+  const openPlayground = useCallback(() => setPlaying(true), []);
   const actions = useMemo(
-    () => ({ openProject, goTo, setTheme, openChat }),
-    [openProject, setTheme, openChat]
+    () => ({ openProject, goTo, setTheme, openChat, openPlayground }),
+    [openProject, setTheme, openChat, openPlayground]
   );
 
   return (
-    <>
+    <ActiveSection.Provider value={activeSection}>
+      <div inert={playing}>
       <a className="skip-link" href="#projects">Skip to work</a>
       <Navbar
         active={activeSection}
         openPalette={() => setPaletteOpen(true)}
         openChat={openChat}
+        openPlayground={openPlayground}
       />
       <main>
-        <Hero actions={actions} theme={theme} />
+        <Hero actions={actions} theme={theme} ready={!playing} />
         <Project
           selectedId={selectedId}
           selectProject={(id) => {
@@ -141,7 +149,9 @@ function App() {
       <StatusBar active={activeSection} theme={theme} setTheme={setTheme} />
       <Chatbot isOpen={chatOpen} setIsOpen={setChatOpen} />
       {paletteOpen && <CommandPalette actions={actions} close={() => setPaletteOpen(false)} />}
-    </>
+      </div>
+      {playing && <Playground onSkip={() => setPlaying(false)} />}
+    </ActiveSection.Provider>
   );
 }
 

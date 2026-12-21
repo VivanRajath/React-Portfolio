@@ -7,14 +7,15 @@
   max-width: calc(var(--wrap) + 2 * var(--gutter));
   min-height: min(46rem, calc(100vh - 4rem));
   margin: 0 auto;
-  padding: 2.5rem var(--gutter);
+  padding: 1.75rem var(--gutter);
 }
 
 .hero h1 {
   font-size: clamp(2.9rem, 6.4vw, 5rem);
   font-weight: 800;
   line-height: 1;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.04em;
+  font-variation-settings: 'MONO' 0, 'CASL' 0.2;
 }
 
 .hero-role {
@@ -25,6 +26,7 @@
 
 .hero-summary {
   max-width: 48ch;
+  font-size: 1.06rem;
   margin: 0.75rem 0 1.75rem;
   color: var(--muted);
 }

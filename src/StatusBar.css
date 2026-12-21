@@ -37,7 +37,17 @@
   outline-offset: -2px;
 }
 
-.status-file {
+.status-agent::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background: var(--agent);
+}
+
+.status-agent {
   margin-right: auto;
   padding: 0 0.7rem;
 }
@@ -52,7 +62,7 @@
 
 @media (max-width: 640px) {
   .status-bar kbd,
-  .status-file,
+  .status-agent,
   .status-theme-label {
     display: none;
   }

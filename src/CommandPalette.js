@@ -15,6 +15,7 @@ function CommandPalette({ actions, close }) {
     const words = query.trim().toLowerCase().split(/\s+/);
     const fixed = [
       ...sections.map((s) => ({ label: s.label, hint: 'Section', run: () => actions.goTo(s.id) })),
+      { label: 'Agent Playground', hint: 'Action', run: actions.openPlayground },
       { label: 'Ask the assistant', hint: 'Action', run: actions.openChat },
       { label: 'Open resume', hint: 'Link', run: open(profile.resume) },
       { label: 'Open GitHub', hint: 'Link', run: open(profile.github) },
