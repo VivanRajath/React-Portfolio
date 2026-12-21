@@ -1,4 +1,4 @@
-import { findProject, matchesQuery, projects } from './data';
+import { findProject, matchesQuery, profile, projects } from './data';
 import { flows, route } from './agents';
 import { checkCommand } from './guard';
 import { hasArt } from './ProjectArt';
@@ -107,6 +107,13 @@ test.each([
   ['favourite pizza topping?', 'assistant', 'favourite pizza topping?'],
   ['git push --force', 'guardrails', 'jr-arch'],
   ['run cat .env', 'guardrails', 'jr-arch'],
+  ['buy me chips', 'guardrails', 'projects'],
+  ['build me burj khalifa', 'guardrails', 'projects'],
+  ['Can you order a pizza?', 'guardrails', 'projects'],
+  ['please send me money', 'guardrails', 'projects'],
+  ['Write to him', 'contact', 'contact'],
+  ['Get his resume', 'contact', profile.resume],
+  ['Build me something in Go', 'work', 'tech:Go'],
 ])('task "%s" goes to %s', (task, agent, value) => {
   const plan = route(task);
   expect([plan.agent, plan.action.value]).toEqual([agent, value]);

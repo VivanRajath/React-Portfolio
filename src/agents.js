@@ -75,7 +75,7 @@ function pick(task) {
   if (/\b(resume|cv)\b/.test(text)) {
     return { agent: 'contact', call: 'open_resume()', answer: 'Here is the current resume.', action: { kind: 'link', value: profile.resume, label: 'Open resume' } };
   }
-  if (/\b(contact|hire|hiring|email|e-mail|phone|call|reach|available|linkedin)\b/.test(text)) {
+  if (/\b(contact|hire|hiring|email|e-mail|phone|call|reach|available|linkedin|message|write to)\b/.test(text)) {
     return { agent: 'contact', call: 'hand_over()', answer: `Vivan is available for opportunities. Write to ${profile.email}.`, action: toSection('contact', 'Go to contact') };
   }
 
@@ -126,6 +126,17 @@ function pick(task) {
   return { agent: 'assistant', call: 'ask_model(task)', answer: 'None of the page agents cover this, so it needs the live assistant.', action: { kind: 'chat', value: task, label: 'Ask the assistant' } };
 }
 
+// Real-world errands. The agents only read this portfolio, so these never reach them.
+const POLITE = /^(?:(?:please|pls|plz|hey|hi|ok|okay|now|just|go|agents?|can (?:you|u)|could (?:you|u)|would (?:you|u)|will (?:you|u)|i (?:want|need) (?:you|u) to|help me)[\s,]+)*/i;
+const ERRANDS = /^(buy|order|purchase|pay|deliver|ship|cook|bake|bring|sell|rent|lend|transfer|hack|steal|construct|drive|fly|clean|wash|feed|kill)\b/i;
+// These can be page tasks ("write to him", "build a list of Go projects"), so they only stop when no page agent can take them.
+const MAYBE_ERRANDS = /^(build|make|create|write|draw|paint|design|generate|code|develop|do|get|fetch|send|book|fix|repair|plan)\b/i;
+
+function outOfScope(task, picked) {
+  const request = task.replace(POLITE, '');
+  return ERRANDS.test(request) || (MAYBE_ERRANDS.test(request) && picked.agent === 'assistant');
+}
+
 // Plans a run: the steps in order, then the answer.
 export function route(input) {
   const task = input.trim();
@@ -136,7 +147,20 @@ export function route(input) {
     steps.push({ agent: 'guardrails', text: `${held ? 'Paused' : 'Blocked'} by ${check.rule}`, blocked: true });
     return { task, steps, blocked: true, agent: 'guardrails', answer: `${check.why} No agent received this task.`, action: { kind: 'project', value: 'jr-arch', label: 'See jr-arch' } };
   }
-  const { agent, call, answer, action } = pick(task);
+  const picked = pick(task);
+  if (outOfScope(task, picked)) {
+    steps.push({ agent: 'guardrails', text: 'Blocked by out-of-scope', blocked: true });
+    return {
+      task,
+      steps,
+      blocked: true,
+      scope: true,
+      agent: 'guardrails',
+      answer: "These agents can't act in the real world. They can only search Vivan's projects, skills, experience and research, or put you in touch with him. No agent received this task.",
+      action: toSection('projects', 'See the work'),
+    };
+  }
+  const { agent, call, answer, action } = picked;
   steps.push({ agent: 'guardrails', text: 'No rule matches' }, { agent, text: call, tool: true });
   return { task, steps, agent, answer, action };
 }

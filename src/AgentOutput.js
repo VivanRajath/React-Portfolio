@@ -45,6 +45,15 @@ function AgentOutput({ plan, start, chat }) {
   const { kind, value, label } = plan.action;
   const showTech = (tech) => start(`Projects using ${tech}`);
 
+  if (plan.scope) {
+    return (
+      <div className="run-picks">
+        {['Show me the AI agents he has built', 'Walk me through his experience', 'Put me in contact with him'].map((task) => (
+          <button key={task} type="button" className="button" onClick={() => start(task)}>{task}</button>
+        ))}
+      </div>
+    );
+  }
   if (plan.blocked) {
     return <button type="button" className="button" onClick={() => start('Open jr-arch')}>See jr-arch, where these rules come from</button>;
   }
