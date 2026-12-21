@@ -1,19 +1,19 @@
 {
   "files": {
-    "main.css": "/React-Portfolio/static/css/main.dd689d8d.css",
-    "main.js": "/React-Portfolio/static/js/main.0a3012c0.js",
+    "main.css": "/React-Portfolio/static/css/main.19edd26b.css",
+    "main.js": "/React-Portfolio/static/js/main.99333888.js",
     "static/js/453.a7d99afe.chunk.js": "/React-Portfolio/static/js/453.a7d99afe.chunk.js",
     "static/media/Agri.jpg": "/React-Portfolio/static/media/Agri.e3bda073f2b7b38f6e6e.jpg",
     "static/media/passport-vivan.jpg": "/React-Portfolio/static/media/passport-vivan.c60df09ceb9cb94e5dbd.jpg",
     "static/media/ML.jpg": "/React-Portfolio/static/media/ML.74242970ba431b2c16a9.jpg",
     "static/media/SAR1.jpg": "/React-Portfolio/static/media/SAR1.41520c2daf704c0eec9c.jpg",
     "index.html": "/React-Portfolio/index.html",
-    "main.dd689d8d.css.map": "/React-Portfolio/static/css/main.dd689d8d.css.map",
-    "main.0a3012c0.js.map": "/React-Portfolio/static/js/main.0a3012c0.js.map",
+    "main.19edd26b.css.map": "/React-Portfolio/static/css/main.19edd26b.css.map",
+    "main.99333888.js.map": "/React-Portfolio/static/js/main.99333888.js.map",
     "453.a7d99afe.chunk.js.map": "/React-Portfolio/static/js/453.a7d99afe.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.dd689d8d.css",
-    "static/js/main.0a3012c0.js"
+    "static/css/main.19edd26b.css",
+    "static/js/main.99333888.js"
   ]
 }
