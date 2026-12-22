@@ -137,6 +137,16 @@ function outOfScope(task, picked) {
   return ERRANDS.test(request) || (MAYBE_ERRANDS.test(request) && picked.agent === 'assistant');
 }
 
+// The assistant speaks for Vivan, so it only gets questions about him or this site.
+// "you" counts once the polite opener ("can you ...") is gone: "What do you do?" is about him.
+const ABOUT_HIM = /\b(vivan|rajath|he|him|his|himself|he's|you|your|yours|yourself|you're|portfolio|this site|this page)\b/i;
+const aboutVivan = (task) => ABOUT_HIM.test(task.replace(POLITE, ''));
+
+const blockedRun = (task, steps, rule, answer) => {
+  steps.push({ agent: 'guardrails', text: `Blocked by ${rule}`, blocked: true });
+  return { task, steps, blocked: true, scope: true, agent: 'guardrails', answer: `${answer} No agent received this task.`, action: toSection('projects', 'See the work') };
+};
+
 // Plans a run: the steps in order, then the answer.
 export function route(input) {
   const task = input.trim();
@@ -149,16 +159,10 @@ export function route(input) {
   }
   const picked = pick(task);
   if (outOfScope(task, picked)) {
-    steps.push({ agent: 'guardrails', text: 'Blocked by out-of-scope', blocked: true });
-    return {
-      task,
-      steps,
-      blocked: true,
-      scope: true,
-      agent: 'guardrails',
-      answer: "These agents can't act in the real world. They can only search Vivan's projects, skills, experience and research, or put you in touch with him. No agent received this task.",
-      action: toSection('projects', 'See the work'),
-    };
+    return blockedRun(task, steps, 'out-of-scope', "These agents can't act in the real world. They can only search Vivan's projects, skills, experience and research, or put you in touch with him.");
+  }
+  if (picked.agent === 'assistant' && !aboutVivan(task)) {
+    return blockedRun(task, steps, 'only-about-vivan', 'These agents only answer questions about Vivan and his work. Ask about him, for example "What is he building now?"');
   }
   const { agent, call, answer, action } = picked;
   steps.push({ agent: 'guardrails', text: 'No rule matches' }, { agent, text: call, tool: true });

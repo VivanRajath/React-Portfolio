@@ -60,10 +60,10 @@ describe('page', () => {
   test('an open question gets a live answer in the playground, once', async () => {
     global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => ({ answer: 'No **idea**' }) });
     render(<App />);
-    userEvent.type(screen.getByLabelText('Tell the agents what to do'), 'favourite pizza topping?{enter}');
+    userEvent.type(screen.getByLabelText('Tell the agents what to do'), 'What is his favourite pizza topping?{enter}');
     expect(await screen.findByText('idea')).toBeInTheDocument();
     expect(global.fetch).toHaveBeenCalledTimes(1);
-    expect(JSON.parse(global.fetch.mock.calls[0][1].body).question).toBe('favourite pizza topping?');
+    expect(JSON.parse(global.fetch.mock.calls[0][1].body).question).toBe('What is his favourite pizza topping?');
   });
 
   test('theme command changes the page theme', () => {
